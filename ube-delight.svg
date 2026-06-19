@@ -1,0 +1,51 @@
+<svg width="400" height="400" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="ufill" cx="48%" cy="38%" r="55%">
+      <stop offset="0%" stop-color="#d8a8ff"/>
+      <stop offset="40%" stop-color="#8b2fc9"/>
+      <stop offset="80%" stop-color="#4a0a8c"/>
+      <stop offset="100%" stop-color="#1a0036"/>
+    </radialGradient>
+    <radialGradient id="uglow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8800ff18"/>
+      <stop offset="100%" stop-color="#00000000"/>
+    </radialGradient>
+    <linearGradient id="uplate" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2d0059"/>
+      <stop offset="100%" stop-color="#0f0020"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" rx="40" fill="#07000f"/>
+  <rect width="400" height="400" rx="40" fill="url(#uglow)"/>
+  <!-- Editorial color block -->
+  <rect x="0" y="240" width="400" height="160" rx="0" fill="#120028" opacity="0.7"/>
+  <rect x="0" y="360" width="400" height="40" rx="0" fill="#07000f" opacity="1"/>
+  <rect x="0" y="360" width="400" height="40" rx="40" fill="#07000f" opacity="1"/>
+  <!-- Plate layers -->
+  <ellipse cx="200" cy="295" rx="150" ry="36" fill="url(#uplate)"/>
+  <ellipse cx="200" cy="290" rx="135" ry="28" fill="#1a0036" opacity="0.8"/>
+  <ellipse cx="200" cy="284" rx="120" ry="22" fill="#07000f" opacity="0.6"/>
+  <!-- Dessert mound -->
+  <ellipse cx="200" cy="230" rx="120" ry="76" fill="url(#ufill)"/>
+  <!-- Velvety sheen -->
+  <ellipse cx="168" cy="182" rx="36" ry="16" fill="white" opacity="0.1" transform="rotate(-25 168 182)"/>
+  <ellipse cx="162" cy="176" rx="16" ry="8" fill="white" opacity="0.13" transform="rotate(-25 162 176)"/>
+  <!-- Swirl details -->
+  <path d="M155 224 C168 206 224 206 232 224" stroke="#f0d0ff" stroke-width="2.5" fill="none" opacity="0.35" stroke-linecap="round"/>
+  <path d="M138 248 C158 228 242 230 252 250" stroke="#d4a8ff" stroke-width="2" fill="none" opacity="0.25" stroke-linecap="round"/>
+  <path d="M148 268 C170 250 230 252 244 270" stroke="#c084fc" stroke-width="1.5" fill="none" opacity="0.2" stroke-linecap="round"/>
+  <!-- Pearl decorations -->
+  <circle cx="178" cy="164" r="6" fill="#f3e8ff" opacity="0.85"/>
+  <circle cx="202" cy="157" r="5" fill="#e9d5ff" opacity="0.75"/>
+  <circle cx="224" cy="167" r="5.5" fill="#ddd6fe" opacity="0.7"/>
+  <circle cx="162" cy="172" r="4" fill="#f0e0ff" opacity="0.75"/>
+  <circle cx="238" cy="180" r="4" fill="#e9d5ff" opacity="0.6"/>
+  <!-- Drizzle -->
+  <path d="M196 308 C193 318 198 328 196 340" stroke="#c084fc" stroke-width="2.5" fill="none" opacity="0.5" stroke-linecap="round"/>
+  <path d="M216 312 C213 323 218 332 216 344" stroke="#9f54e0" stroke-width="2" fill="none" opacity="0.4" stroke-linecap="round"/>
+  <!-- Editorial label -->
+  <line x1="40" y1="60" x2="160" y2="60" stroke="#7c3aed" stroke-width="1" opacity="0.5"/>
+  <text x="44" y="52" font-family="monospace" font-size="11" fill="#c084fc" opacity="0.5">EDITORIAL · FOOD ART</text>
+  <!-- Border -->
+  <rect width="400" height="400" rx="40" fill="none" stroke="#2d0059" stroke-width="1.5"/>
+</svg>

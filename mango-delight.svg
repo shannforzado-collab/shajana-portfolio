@@ -1,0 +1,49 @@
+<svg width="400" height="400" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="mfruit" cx="45%" cy="38%" r="52%">
+      <stop offset="0%" stop-color="#ffe566"/>
+      <stop offset="35%" stop-color="#ffaa00"/>
+      <stop offset="75%" stop-color="#e05000"/>
+      <stop offset="100%" stop-color="#7a1c00"/>
+    </radialGradient>
+    <radialGradient id="mhalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff880040"/>
+      <stop offset="100%" stop-color="#00000000"/>
+    </radialGradient>
+    <radialGradient id="mglow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffcc0020"/>
+      <stop offset="100%" stop-color="#00000000"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" rx="40" fill="#0d0500"/>
+  <rect width="400" height="400" rx="40" fill="url(#mhalo)"/>
+  <!-- Splash base shadow -->
+  <ellipse cx="200" cy="268" rx="130" ry="30" fill="#331000" opacity="0.6"/>
+  <ellipse cx="200" cy="260" rx="110" ry="22" fill="#220a00" opacity="0.5"/>
+  <!-- Splash rays -->
+  <line x1="200" y1="148" x2="196" y2="62" stroke="#ffcc44" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  <line x1="200" y1="148" x2="238" y2="54" stroke="#ffaa00" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <line x1="272" y1="184" x2="340" y2="152" stroke="#ffaa00" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  <line x1="280" y1="214" x2="358" y2="218" stroke="#ffcc44" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+  <line x1="128" y1="184" x2="60" y2="152" stroke="#ffaa00" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  <line x1="120" y1="214" x2="42" y2="218" stroke="#ffcc44" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+  <line x1="200" y1="290" x2="196" y2="355" stroke="#ff8800" stroke-width="3.5" stroke-linecap="round" opacity="0.6"/>
+  <line x1="200" y1="290" x2="168" y2="360" stroke="#ff6600" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+  <!-- Main mango -->
+  <path d="M200 76 C210 76 290 120 290 196 C290 264 252 298 200 298 C148 298 110 264 110 196 C110 120 190 76 200 76Z" fill="url(#mfruit)"/>
+  <!-- Specular highlights -->
+  <ellipse cx="170" cy="130" rx="26" ry="14" fill="white" opacity="0.18" transform="rotate(-30 170 130)"/>
+  <ellipse cx="163" cy="124" rx="10" ry="6" fill="white" opacity="0.26" transform="rotate(-30 163 124)"/>
+  <!-- Droplets -->
+  <circle cx="346" cy="148" r="8" fill="#ffcc44" opacity="0.8"/>
+  <circle cx="362" cy="200" r="5" fill="#ffaa00" opacity="0.7"/>
+  <circle cx="52" cy="148" r="8" fill="#ffcc44" opacity="0.8"/>
+  <circle cx="36" cy="200" r="5" fill="#ffaa00" opacity="0.7"/>
+  <circle cx="202" cy="364" r="6" fill="#ffaa00" opacity="0.7"/>
+  <circle cx="240" cy="50" r="5.5" fill="#ffe566" opacity="0.7"/>
+  <circle cx="190" cy="46" r="4" fill="#ffcc44" opacity="0.6"/>
+  <!-- Ambient glow -->
+  <ellipse cx="200" cy="196" rx="100" ry="90" fill="url(#mglow)"/>
+  <!-- Border -->
+  <rect width="400" height="400" rx="40" fill="none" stroke="#3d1200" stroke-width="1.5"/>
+</svg>

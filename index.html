@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shajana Mae Taoy — Creative Graphic Designer &amp; Visual Storyteller</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,ital@9..144,300..700,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-base:#051F20;
+  --surface-dark:#0B2B26;
+  --secondary:#163832;
+  --accent:#235347;
+  --highlight:#8EB69B;
+  --soft-bg:#DCE9DB;
+  --card-bg:rgba(11,43,38,.65);
+  --card-border:rgba(142,182,155,.15);
+  --text-primary:#F2F7F3;
+  --text-soft:rgba(220,233,219,.72);
+  --text-faint:rgba(220,233,219,.5);
+  --font-display:"Fraunces", serif;
+  --font-body:"Inter", sans-serif;
+  --font-mono:"JetBrains Mono", monospace;
+  --ease-soft: cubic-bezier(.22,.61,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important;}
+}
+body{font-family:var(--font-body);background:var(--bg-base);color:var(--text-primary);overflow-x:hidden;position:relative;line-height:1.55;}
+::selection{ background:var(--highlight); color:var(--bg-base); }
+a{ color:inherit; text-decoration:none; }
+button{ font-family:inherit; cursor:pointer; border:none; background:none; color:inherit; }
+img{ max-width:100%; display:block; object-fit:cover;}
+:focus-visible{ outline:2px solid var(--highlight); outline-offset:3px; border-radius:4px; }
+.eyebrow{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--highlight);display:flex;align-items:center;gap:.6rem;}
+.eyebrow::before{ content:""; width:18px; height:1px; background:var(--highlight); display:inline-block; }
+.section-pad{ padding:clamp(5rem,9vw,8rem) clamp(1.5rem,6vw,5rem); position:relative; }
+.section-inner{ max-width:1280px; margin:0 auto; position:relative; z-index:2; }
+h1,h2,h3,h4{ font-family:var(--font-display); font-weight:500; color:var(--text-primary); letter-spacing:-.01em; }
+.bg-root{ position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; background:var(--bg-base); }
+.bg-mesh{position:absolute;inset:-15%;background:radial-gradient(ellipse 55% 50% at 22% 18%, rgba(35,83,71,.55), transparent 60%),radial-gradient(ellipse 50% 45% at 78% 28%, rgba(22,56,50,.6), transparent 62%),radial-gradient(ellipse 60% 55% at 50% 85%, rgba(11,43,38,.7), transparent 65%),radial-gradient(ellipse 35% 35% at 85% 80%, rgba(142,182,155,.12), transparent 60%);filter:blur(50px);animation: meshShift 26s var(--ease-soft) infinite alternate;}
+@keyframes meshShift{0%{ transform: translate(0,0) scale(1) rotate(0deg); }50%{ transform: translate(-2%,2%) scale(1.07) rotate(1.5deg); }100%{ transform: translate(2%,-1.5%) scale(1.03) rotate(-1deg); }}
+.aurora{ position:absolute; border-radius:50%; filter:blur(80px); opacity:.14; mix-blend-mode:screen; }
+.aurora.a1{ width:42vw; height:42vw; top:-10%; left:-8%; background:var(--accent); animation: auroraFloat1 24s ease-in-out infinite; }
+.aurora.a2{ width:36vw; height:36vw; bottom:-12%; right:-6%; background:var(--highlight); animation: auroraFloat2 28s ease-in-out infinite; }
+.aurora.a3{ width:26vw; height:26vw; top:42%; right:18%; background:var(--secondary); opacity:.18; animation: auroraFloat3 22s ease-in-out infinite; }
+@keyframes auroraFloat1{0%,100%{ transform: translateY(0) scale(1); opacity:.14; }50%{ transform: translateY(-5%) scale(1.1); opacity:.18; }}
+@keyframes auroraFloat2{0%,100%{ transform: translateY(0) scale(1); opacity:.12; }50%{ transform: translateY(4%) scale(1.08); opacity:.16; }}
+@keyframes auroraFloat3{0%,100%{ transform: translateY(0) scale(.95); opacity:.1; }50%{ transform: translateY(-4%) scale(1.05); opacity:.15; }}
+.bg-grain{position:absolute;inset:0;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:overlay;}
+.bg-spotlight{position:absolute;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle, rgba(142,182,155,.12) 0%, rgba(142,182,155,.05) 40%, transparent 70%);transform:translate(-50%,-50%);left:50%;top:30%;transition:left 1.4s var(--ease-soft), top 1.4s var(--ease-soft);filter:blur(20px);}
+.bg-particles{ position:absolute; inset:0; }
+.particle{position:absolute;border-radius:50%;background:var(--highlight);opacity:0;filter:blur(2px);animation: particleDrift linear infinite;}
+@keyframes particleDrift{0%{ transform:translateY(0) translateX(0); opacity:0; }15%{ opacity:.25; }85%{ opacity:.15; }100%{ transform:translateY(-92vh) translateX(16px); opacity:0; }}
+.navbar{position:fixed;top:1rem;left:50%;transform:translateX(-50%);z-index:100;width:min(94%, 1180px);display:flex;align-items:center;justify-content:space-between;padding:1rem 1.6rem;border-radius:100px;background:rgba(5,31,32,.6);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);border:1px solid rgba(142,182,155,.12);transition:all .5s var(--ease-soft);box-shadow:0 20px 50px -20px rgba(0,0,0,.4);}
+.navbar.scrolled{ padding:.7rem 1.4rem; top:.7rem; background:rgba(5,31,32,.78); }
+.nav-logo{font-family:var(--font-display);font-size:1.12rem;font-style:italic;font-weight:500;color:var(--text-primary);display:flex;align-items:baseline;gap:.4rem;padding-left:.4rem;}
+.nav-logo span{ font-family:var(--font-mono); font-style:normal; font-size:.62rem; color:var(--highlight); letter-spacing:.1em; }
+.nav-links{ display:flex; gap:2rem; list-style:none; }
+.nav-link{position:relative;font-size:.85rem;font-weight:500;color:var(--text-soft);padding:.3rem 0;transition:color .3s ease;background:none;}
+.nav-link::after{content:"";position:absolute;left:0;bottom:-3px;width:0;height:1.5px;background:var(--highlight);transition:width .35s var(--ease-soft);}
+.nav-link:hover{ color:var(--text-primary); }
+.nav-link:hover::after, .nav-link.active::after{ width:100%; }
+.nav-link.active{ color:var(--highlight); }
+.nav-right{ display:flex; align-items:center; gap:.8rem; }
+.theme-toggle{width:38px;height:38px;border-radius:50%;background:rgba(142,182,155,.1);border:1px solid rgba(142,182,155,.18);display:flex;align-items:center;justify-content:center;transition:all .4s var(--ease-soft);position:relative;overflow:hidden;}
+.theme-toggle:hover{ background:rgba(142,182,155,.2); transform:rotate(15deg); }
+.theme-toggle svg{ width:16px; height:16px; transition:transform .5s var(--ease-soft); }
+.nav-cta{font-size:.8rem;font-weight:600;padding:.65rem 1.3rem;border-radius:100px;background:var(--highlight);color:var(--bg-base);transition:all .35s var(--ease-soft);}
+.nav-cta:hover{ transform:translateY(-2px); box-shadow:0 10px 26px -8px rgba(142,182,155,.5); }
+.btn{position:relative;display:inline-flex;align-items:center;gap:.6rem;font-size:.9rem;font-weight:600;padding:.95rem 1.9rem;border-radius:999px;transition:transform .35s var(--ease-soft), box-shadow .35s var(--ease-soft), background .3s ease;white-space:nowrap;}
+.btn-primary{ background:var(--highlight); color:var(--bg-base); }
+.btn-primary:hover{ transform:translateY(-3px); box-shadow:0 18px 36px -10px rgba(142,182,155,.5); }
+.btn-secondary{background:rgba(142,182,155,.08);backdrop-filter:blur(10px);border:1px solid rgba(142,182,155,.3);color:var(--text-primary);}
+.btn-secondary:hover{transform:translateY(-3px);background:rgba(142,182,155,.16);box-shadow:0 14px 30px -14px rgba(142,182,155,.35);}
+.btn-secondary .resume-meta{ font-family:var(--font-mono); font-size:.68rem; color:var(--text-faint); margin-left:.3rem; }
+.btn .dl-icon{ width:15px; height:15px; transition:transform .3s var(--ease-soft); }
+.btn-secondary:hover .dl-icon{ transform:translateY(3px); }
+.magnetic{ display:inline-block; }
+.hero{min-height:100vh;display:flex;align-items:center;padding:clamp(7rem,10vw,9rem) clamp(1.5rem,6vw,5rem) 4rem;position:relative;}
+.hero-grid{max-width:1320px;margin:0 auto;width:100%;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4rem);align-items:center;position:relative;z-index:2;}
+.badge{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.12em;padding:.5rem 1rem;border-radius:999px;background:rgba(142,182,155,.08);border:1px solid rgba(142,182,155,.25);color:var(--highlight);margin-bottom:1.8rem;opacity:0;}
+.badge .dot{ width:6px; height:6px; border-radius:50%; background:var(--highlight); animation:pulseDot 2.4s ease-in-out infinite; }
+@keyframes pulseDot{0%,100%{ opacity:1; box-shadow:0 0 0 0 rgba(142,182,155,.5); }50%{ opacity:.6; box-shadow:0 0 0 6px rgba(142,182,155,0); }}
+.hero-title{ font-size:clamp(2.5rem,5vw,4.3rem); line-height:1.06; font-weight:500; letter-spacing:-.02em; margin-bottom:1.6rem; color:var(--text-primary); }
+.hero-title .reveal-line{ overflow:hidden; display:block; }
+.hero-title .reveal-inner{ display:block; transform:translateY(110%); opacity:0; }
+.hero-title em{ font-style:italic; font-weight:400; color:var(--highlight); }
+.hero-sub{ font-size:1.06rem; color:var(--text-soft); max-width:48ch; margin-bottom:2.4rem; opacity:0; }
+.hero-actions{ display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:1.6rem; opacity:0; align-items:center; }
+.scroll-arrow{display:flex;align-items:center;gap:.5rem;font-family:var(--font-mono);font-size:.68rem;color:var(--text-faint);letter-spacing:.08em;text-transform:uppercase;margin-bottom:2.6rem;opacity:0;}
+.scroll-arrow svg{ width:14px; height:14px; animation:arrowFloat 1.8s ease-in-out infinite; }
+@keyframes arrowFloat{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(5px); } }
+.hero-stats{ display:flex; gap:clamp(1.6rem,4vw,3rem); opacity:0; }
+.stat-num{ font-family:var(--font-display); font-size:2.1rem; font-weight:500; color:var(--text-primary); line-height:1; display:flex; align-items:baseline; gap:.1rem; }
+.stat-label{ font-family:var(--font-mono); font-size:.66rem; letter-spacing:.08em; text-transform:uppercase; color:var(--text-faint); margin-top:.5rem; }
+.fade-up{ animation: fadeUp .9s var(--ease-soft) forwards; }
+@keyframes fadeUp{ to{ opacity:1; transform:translateY(0); } }
+.hero-sub.fade-up, .hero-actions.fade-up, .hero-stats.fade-up, .badge.fade-up, .scroll-arrow.fade-up{ transform:translateY(24px); }
+.hero-visual{ position:relative; aspect-ratio:1/1; max-width:460px; margin:0 auto; display:flex; align-items:center; justify-content:center; }
+.orbit-ring{ position:absolute; border-radius:50%; border:1px solid rgba(142,182,155,.15); }
+.orbit-ring.r1{ width:100%; height:100%; animation: breathe 9s ease-in-out infinite; }
+.orbit-ring.r2{ width:78%; height:78%; border-color:rgba(142,182,155,.2); animation: breathe 11s ease-in-out infinite 1s; }
+.orbit-ring.r3{ width:56%; height:56%; border-color:rgba(142,182,155,.3); animation: breathe 7s ease-in-out infinite .5s; }
+@keyframes breathe{ 0%,100%{ transform:scale(1); opacity:.6; } 50%{ transform:scale(1.035); opacity:1; } }
+.orbit-blob{ position:absolute; border-radius:50%; filter:blur(40px); opacity:.5; }
+.orbit-blob.ob1{ width:46%; height:46%; background:var(--secondary); top:2%; left:8%; animation:auroraFloat1 18s ease-in-out infinite; }
+.orbit-blob.ob2{ width:40%; height:40%; background:var(--accent); bottom:4%; right:4%; animation:auroraFloat2 21s ease-in-out infinite; }
+.orbit-blob.ob3{ width:30%; height:30%; background:var(--highlight); top:30%; right:18%; animation:auroraFloat3 16s ease-in-out infinite; opacity:.6; }
+.portrait-slot{position:relative;width:62%;aspect-ratio:1/1;border-radius:50%;background:linear-gradient(155deg, rgba(22,56,50,.9), rgba(142,182,155,.25));border:1px solid rgba(142,182,155,.25);box-shadow:0 30px 70px -20px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;overflow:hidden;z-index:3;transition:transform .5s var(--ease-soft);}
+.portrait-slot:hover{ transform:translateY(-4px); }
+.portrait-slot img{ width:100%; height:100%; object-fit:cover; border-radius:50%; transition: opacity .4s ease; }
+.portrait-slot .ph-icon{ width:32%; opacity:.4; color:var(--highlight); }
+.portrait-slot .ph-label{position:absolute;bottom:13%;font-family:var(--font-mono);font-size:.6rem;letter-spacing:.1em;color:var(--highlight);opacity:.55;text-transform:uppercase;}
+.tool-orbit{ position:absolute; inset:0; animation: orbitSpin 40s linear infinite; }
+.tool-orbit.reverse{ animation-duration:48s; animation-direction:reverse; }
+.tool-icon{position:absolute;width:50px;height:50px;border-radius:15px;background:rgba(11,43,38,.85);backdrop-filter:blur(8px);border:1px solid rgba(142,182,155,.25);box-shadow:0 12px 24px -10px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-weight:600;font-size:.68rem;color:var(--highlight);animation: counterSpin 40s linear infinite;}
+.tool-orbit.reverse .tool-icon{ animation-duration:48s; animation-direction:reverse; }
+.t-fi{ top:-2%; left:50%; margin-left:-25px; }
+.t-gh{ top:50%; right:-4%; margin-top:-25px; }
+.t-py{ bottom:-2%; left:50%; margin-left:-25px; }
+.t-cv{ top:50%; left:-4%; margin-top:-25px; }
+.sec-head{ max-width:680px; margin-bottom:3.2rem; }
+.sec-head h2{ font-size:clamp(2rem,3.6vw,2.8rem); margin-top:.8rem; line-height:1.1; }
+.sec-head p{ color:var(--text-soft); margin-top:1rem; font-size:1.01rem; max-width:54ch; }
+.skills-groups{ display:flex; flex-direction:column; gap:3.2rem; }
+.skill-group-head{ display:flex; align-items:baseline; gap:1rem; margin-bottom:1.4rem; }
+.skill-group-head h3{font-size:1.02rem;font-family:var(--font-mono);font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--text-primary);}
+.skill-group-line{ flex:1; height:1px; background:rgba(142,182,155,.15); }
+.panel-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:1.1rem; }
+.tool-panel{position:relative;background:var(--card-bg);backdrop-filter:blur(14px);border:1px solid var(--card-border);border-radius:20px;padding:1.5rem 1.5rem 1.4rem;overflow:hidden;transition:transform .45s var(--ease-soft), box-shadow .45s var(--ease-soft), border-color .45s ease;}
+.tool-panel:hover{ transform:translateY(-6px) scale(1.015); box-shadow:0 30px 60px -20px rgba(35,83,71,.45); border-color:rgba(142,182,155,.4); }
+.tool-panel-top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:.9rem; }
+.tool-name{ font-family:var(--font-display); font-size:1.15rem; color:var(--text-primary); }
+.tool-glyph{width:38px;height:38px;border-radius:11px;background:var(--highlight);color:var(--bg-base);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:.66rem;font-weight:600;flex-shrink:0;transition:transform .4s var(--ease-soft);}
+.tool-panel:hover .tool-glyph{ transform:rotate(-8deg) scale(1.08); }
+.tool-desc{ font-size:.85rem; color:var(--text-soft); line-height:1.5; margin-bottom:1.1rem; min-height:2.6em; max-height:0; overflow:hidden; opacity:0; transition:all .4s var(--ease-soft); }
+.tool-panel:hover .tool-desc{ max-height:4em; opacity:1; }
+.tool-bar-track{ height:3px; background:rgba(142,182,155,.15); border-radius:3px; overflow:hidden; }
+.tool-bar-fill{ height:100%; width:0%; background:linear-gradient(90deg, var(--accent), var(--highlight)); border-radius:3px; transition:width 1.1s var(--ease-soft); }
+.tool-panel.in-view .tool-bar-fill{ width:var(--level); }
+.pill-cluster{ display:flex; flex-wrap:wrap; gap:.7rem; }
+.pill{font-size:.85rem;font-weight:500;padding:.7rem 1.2rem;border-radius:999px;background:rgba(142,182,155,.07);border:1px solid rgba(142,182,155,.2);color:var(--highlight);transition:all .35s var(--ease-soft);}
+.pill:hover{ background:var(--highlight); color:var(--bg-base); border-color:var(--highlight); transform:translateY(-3px); box-shadow:0 14px 26px -12px rgba(142,182,155,.4); }
+.filter-row{ display:flex; gap:.7rem; flex-wrap:wrap; margin-bottom:2.4rem; }
+.filter-btn{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;padding:.6rem 1.2rem;border-radius:999px;border:1px solid rgba(142,182,155,.22);color:var(--text-soft);transition:all .35s var(--ease-soft);background:rgba(142,182,155,.04);}
+.filter-btn:hover{ color:var(--text-primary); border-color:rgba(142,182,155,.4); }
+.filter-btn.active{ background:var(--highlight); color:var(--bg-base); border-color:var(--highlight); }
+.folio-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:1.8rem; }
+.folio-card{position:relative;border-radius:24px;overflow:hidden;background:var(--card-bg);backdrop-filter:blur(14px);border:1px solid var(--card-border);cursor:pointer;transition:transform .5s var(--ease-soft), box-shadow .5s var(--ease-soft);opacity:0;transform:translateY(30px);}
+.folio-card.shown{ opacity:1; transform:translateY(0); }
+.folio-card:hover{ transform:translateY(-8px); box-shadow:0 30px 90px rgba(35,83,71,.25); }
+.folio-media{ position:relative; aspect-ratio:4/3; overflow:hidden; }
+.folio-media svg, .folio-media img{ width:100%; height:100%; display:block; object-fit:cover; }
+.folio-media::after{ content:""; position:absolute; inset:0; background:linear-gradient(0deg, rgba(5,31,32,.7), transparent 55%); opacity:0; transition:opacity .5s ease; pointer-events:none; }
+.folio-card:hover .folio-media::after{ opacity:1; }
+.folio-media .folio-glyph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-style:italic;font-size:3.2rem;color:rgba(220,233,219,.35);transition:transform .8s var(--ease-soft);pointer-events:none;}
+.folio-card:hover .folio-glyph{ transform:scale(1.12) rotate(-2deg); }
+.folio-tag{position:absolute;top:1rem;left:1rem;font-family:var(--font-mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;padding:.4rem .8rem;border-radius:999px;background:rgba(5,31,32,.7);color:var(--highlight);z-index:2;border:1px solid rgba(142,182,155,.2);}
+.folio-body{ padding:1.5rem 1.6rem 1.7rem; }
+.folio-body h3{ font-size:1.25rem; margin-bottom:.4rem; color:var(--text-primary); }
+.folio-body p{ font-size:.87rem; color:var(--text-soft); margin-bottom:1rem; }
+.folio-meta{ display:flex; gap:.6rem; flex-wrap:wrap; }
+.folio-meta span{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.05em;text-transform:uppercase;color:var(--highlight);padding:.3rem .65rem;border:1px solid rgba(142,182,155,.22);border-radius:999px;}
+.modal-overlay{position:fixed;inset:0;background:rgba(5,31,32,.7);backdrop-filter:blur(10px);z-index:200;display:flex;align-items:center;justify-content:center;padding:2rem;opacity:0;pointer-events:none;transition:opacity .4s var(--ease-soft);}
+.modal-overlay.open{ opacity:1; pointer-events:auto; }
+.modal-box{background:var(--surface-dark);border-radius:28px;max-width:780px;width:100%;max-height:88vh;overflow-y:auto;transform:scale(.92) translateY(20px);opacity:0;transition:transform .45s var(--ease-soft), opacity .45s var(--ease-soft);box-shadow:0 70px 120px -30px rgba(0,0,0,.6);border:1px solid rgba(142,182,155,.15);position:relative;}
+.modal-overlay.open .modal-box{ transform:scale(1) translateY(0); opacity:1; }
+.modal-hero{aspect-ratio:16/7;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.modal-hero svg, .modal-hero img{ width:100%; height:100%; display:block; object-fit:cover; }
+.modal-close{position:absolute;top:1.2rem;right:1.2rem;width:38px;height:38px;border-radius:50%;background:rgba(5,31,32,.7);border:1px solid rgba(142,182,155,.25);display:flex;align-items:center;justify-content:center;font-size:1.05rem;color:var(--text-primary);transition:transform .3s var(--ease-soft);z-index:3;}
+.modal-close:hover{ transform:rotate(90deg); }
+.modal-nav-btn{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;background:rgba(5,31,32,.7);border:1px solid rgba(142,182,155,.25);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--text-primary);transition:all .3s var(--ease-soft);z-index:3;}
+.modal-nav-btn:hover{ background:var(--highlight); color:var(--bg-base); }
+.modal-prev{ left:1.2rem; }
+.modal-next{ right:1.2rem; }
+.modal-content{ padding:2.4rem clamp(1.5rem,4vw,3rem) 3rem; }
+.modal-content .modal-sub{ color:var(--highlight); font-family:var(--font-mono); font-size:.76rem; letter-spacing:.06em; text-transform:uppercase; margin-bottom:.4rem; display:block; }
+.modal-content h3{ font-size:1.75rem; margin-bottom:1.8rem; color:var(--text-primary); }
+.modal-block{ margin-bottom:1.5rem; }
+.modal-block h4{ font-family:var(--font-mono); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--highlight); margin-bottom:.5rem; }
+.modal-block p{ font-size:.92rem; color:var(--text-soft); line-height:1.65; }
+.modal-deliverables{ display:flex; gap:.5rem; flex-wrap:wrap; }
+.modal-deliverables span{ font-family:var(--font-mono); font-size:.7rem; padding:.4rem .8rem; border:1px solid rgba(142,182,155,.25); border-radius:999px; color:var(--highlight); }
+.cta-section{ text-align:center; }
+.cta-box{max-width:780px;margin:0 auto;padding:4rem clamp(1.6rem,5vw,4rem);border-radius:32px;background:linear-gradient(160deg, var(--secondary), var(--bg-base));color:var(--text-primary);position:relative;overflow:hidden;border:1px solid rgba(142,182,155,.15);}
+.cta-box::before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:rgba(142,182,155,.18);filter:blur(70px);top:-90px;right:-90px;animation: auroraFloat1 14s ease-in-out infinite;}
+.cta-box h2{ font-size:clamp(1.8rem,3.4vw,2.5rem); margin-bottom:1rem; position:relative; z-index:2; }
+.cta-box p{ color:var(--text-soft); margin-bottom:2.2rem; position:relative; z-index:2; }
+.cta-box .btn-primary{ position:relative; z-index:2; }
+.toast{position:fixed;bottom:2rem;left:50%;transform:translate(-50%, 20px);z-index:300;background:var(--surface-dark);border:1px solid rgba(142,182,155,.25);color:var(--text-primary);padding:.9rem 1.6rem;border-radius:999px;font-size:.86rem;box-shadow:0 20px 50px -15px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:all .45s var(--ease-soft);display:flex;align-items:center;gap:.6rem;}
+.toast.show{ opacity:1; transform:translate(-50%, 0); }
+.toast .toast-dot{ width:7px; height:7px; border-radius:50%; background:var(--highlight); flex-shrink:0; }
+footer{padding:4rem clamp(1.5rem,6vw,5rem) 2.6rem;position:relative;z-index:2;background:radial-gradient(ellipse 60% 100% at 50% 100%, rgba(142,182,155,.08), transparent 70%);}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.4rem;border-top:1px solid rgba(142,182,155,.12);padding-top:2.4rem;font-size:.84rem;color:var(--text-faint);}
+.footer-links{ display:flex; gap:1.6rem; }
+.footer-signature{ font-family:var(--font-display); font-style:italic; color:var(--text-soft); margin-bottom:2rem; font-size:1.3rem; }
+.reveal{ opacity:0; transform:translateY(36px); filter:blur(4px); transition:opacity .9s var(--ease-soft), transform .9s var(--ease-soft), filter .9s var(--ease-soft); }
+.reveal.in-view{ opacity:1; transform:translateY(0); filter:blur(0); }
+@media (max-width: 980px){.hero-grid{ grid-template-columns:1fr; }.hero-visual{ order:-1; max-width:320px; }.nav-links{ display:none; }}
+@media (max-width: 640px){.hero-stats{ flex-wrap:wrap; gap:1.6rem; }.navbar{ width:92%; }.footer-links{ gap:1rem; flex-wrap:wrap; }.modal-nav-btn{ width:36px; height:36px; }}
+</style>
+</head>
+<body>
+
+<div class="bg-root" aria-hidden="true">
+  <div class="bg-mesh"></div>
+  <div class="aurora a1"></div>
+  <div class="aurora a2"></div>
+  <div class="aurora a3"></div>
+  <div class="bg-particles" id="particles"></div>
+  <div class="bg-spotlight" id="spotlight"></div>
+  <div class="bg-grain"></div>
+</div>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-logo">Shajana Mae Taoy <span>/ DESIGN</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#work" class="nav-link" data-sec="work">Work</a></li>
+    <li><a href="#skills" class="nav-link" data-sec="skills">Skills</a></li>
+    <li><a href="#remote" class="nav-link" data-sec="remote">Remote</a></li>
+    <li><a href="#contact" class="nav-link" data-sec="contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme accent" title="Toggle accent mode">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="themeIcon">
+        <circle cx="12" cy="12" r="5"></circle>
+        <path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"></path>
+      </svg>
+    </button>
+    <a href="#contact" class="nav-cta magnetic">Start a project</a>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="hero-grid">
+    <div class="hero-text">
+      <div class="badge" id="heroBadge"><span class="dot"></span> OPEN TO REMOTE WORK</div>
+      <h1 class="hero-title" id="heroTitle">
+        <span class="reveal-line"><span class="reveal-inner">Creative Graphic Designer</span></span>
+        <span class="reveal-line"><span class="reveal-inner">&amp; <em>Visual Storyteller.</em></span></span>
+      </h1>
+      <p class="hero-sub" id="heroSub">Building impactful digital experiences, visual identities, image enhancements, and modern creative systems for remote-first teams.</p>
+      <div class="hero-actions" id="heroActions">
+        <button class="btn btn-primary magnetic" id="viewWorkBtn">View My Work</button>
+        <a href="/assets/resume.pdf" download class="btn btn-secondary magnetic" id="resumeBtn">
+          Download Resume
+          <svg class="dl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14"></path></svg>
+          <span class="resume-meta">· PDF</span>
+        </a>
+      </div>
+      <div class="scroll-arrow fade-up" id="scrollArrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v16m0 0l-6-6m6 6l6-6"></path></svg>
+        scroll to explore
+      </div>
+      <div class="hero-stats" id="heroStats">
+        <div class="stat"><div class="stat-num"><span class="counter" data-target="10">0</span>+</div><div class="stat-label">Projects shipped</div></div>
+        <div class="stat"><div class="stat-num"><span class="counter" data-target="1+">0</span></div><div class="stat-label">Years in practice</div></div>
+        <div class="stat"><div class="stat-num"><span class="counter" data-target="97%">0</span>%</div><div class="stat-label">Client satisfaction</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="orbit-ring r1"></div>
+      <div class="orbit-ring r2"></div>
+      <div class="orbit-ring r3"></div>
+      <div class="orbit-blob ob1"></div>
+      <div class="orbit-blob ob2"></div>
+      <div class="orbit-blob ob3"></div>
+      <div class="portrait-slot" id="portraitSlot">
+        <svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" id="phIcon"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path></svg>
+        <span class="ph-label" id="phLabel">Portrait — coming soon</span>
+        <img id="profileImg" alt="Shajana Mae Taoy" style="display:none; opacity: 0;">
+      </div>
+      <div class="tool-orbit">
+        <div class="tool-icon t-fi">Fi</div>
+        <div class="tool-icon t-py">Py</div>
+      </div>
+      <div class="tool-orbit reverse">
+        <div class="tool-icon t-gh">Gh</div>
+        <div class="tool-icon t-cv">Cv</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section-pad" id="skills">
+  <div class="section-inner">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Capabilities</div>
+      <h2>The tools and systems behind the work.</h2>
+      <p>A practiced toolkit across interface design, backend logic, and remote infrastructure to help distributed operations thrive.</p>
+    </div>
+    <div class="skills-groups">
+      <div class="skill-group reveal">
+        <div class="skill-group-head"><h3>Tools</h3><div class="skill-group-line"></div></div>
+        <div class="panel-grid" id="toolGrid"></div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-head"><h3>Core Skills</h3><div class="skill-group-line"></div></div>
+        <div class="pill-cluster" id="coreGrid"></div>
+      </div>
+      <div class="skill-group reveal" id="remote">
+        <div class="skill-group-head"><h3>Remote Skills</h3><div class="skill-group-line"></div></div>
+        <div class="pill-cluster" id="remoteGrid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad" id="work">
+  <div class="section-inner">
+    <div class="sec-head reveal" id="portfolioTitle">
+      <div class="eyebrow">Selected Work</div>
+      <h2>Projects, by category.</h2>
+      <p>Each one starts with a real constraint and ends with something the client can run without me.</p>
+    </div>
+    <div class="filter-row" id="filterRow"></div>
+    <div class="folio-grid" id="folioGrid"></div>
+  </div>
+</section>
+
+<section class="section-pad cta-section" id="contact">
+  <div class="section-inner">
+    <div class="cta-box reveal">
+      <h2>Have a project that needs a system, not just a look?</h2>
+      <p>Currently booking new remote engagements for late summer 2026.</p>
+      <a href="mailto:hello@shajanataoy.design" class="btn btn-primary magnetic">Say hello</a>
+    </div>
+  </div>
+</section>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-nav-btn modal-prev" id="modalPrev" aria-label="Previous project">&#8249;</button>
+    <button class="modal-nav-btn modal-next" id="modalNext" aria-label="Next project">&#8250;</button>
+    <div class="modal-hero" id="modalHero">
+      <button class="modal-close" id="modalClose" aria-label="Close">&#x2715;</button>
+    </div>
+    <div class="modal-content" id="modalContent"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span class="toast-dot"></span><span id="toastMsg"></span></div>
+
+<footer>
+  <div class="section-inner">
+    <div class="footer-signature">Shajana Mae Taoy</div>
+    <div class="footer-inner">
+      <div>&#169; 2026 Shajana Mae Taoy. Designed &amp; built with care.</div>
+      <div class="footer-links" id="footerLinks">
+        <a href="#" class="nav-link">Instagram</a>
+        <a href="#" class="nav-link">LinkedIn</a>
+        <a href="#" class="nav-link">Behance</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ======== SVG THUMBNAILS ======== */
+const svgThumbs = {
+  edulumen: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+    <defs>
+      <radialGradient id="eg1" cx="35%" cy="40%" r="55%"><stop offset="0%" stop-color="#00ff9930"/><stop offset="100%" stop-color="#00000000"/></radialGradient>
+      <linearGradient id="el1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#7fffd4"/><stop offset="60%" stop-color="#00e5a0"/><stop offset="100%" stop-color="#00b377"/></linearGradient>
+    </defs>
+    <rect width="400" height="300" fill="#050f0a"/>
+    <rect width="400" height="300" fill="url(#eg1)"/>
+    <g opacity="0.08" stroke="#7fffd4" stroke-width="0.5">
+      <line x1="0" y1="60" x2="400" y2="60"/><line x1="0" y1="120" x2="400" y2="120"/><line x1="0" y1="180" x2="400" y2="180"/><line x1="0" y1="240" x2="400" y2="240"/>
+      <line x1="80" y1="0" x2="80" y2="300"/><line x1="160" y1="0" x2="160" y2="300"/><line x1="240" y1="0" x2="240" y2="300"/><line x1="320" y1="0" x2="320" y2="300"/>
+    </g>
+    <g opacity="0.04" stroke="#7fffd4" stroke-width="28" fill="none" stroke-linecap="round">
+      <path d="M60 50 L240 50 M60 50 L60 250 M60 150 L200 150 M60 250 L240 250"/>
+    </g>
+    <path d="M60 80 L240 80" stroke="#0d4d33" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
+    <path d="M60 150 L200 150" stroke="#0d4d33" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
+    <path d="M60 220 L240 220" stroke="#0d4d33" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
+    <path d="M60 80 L240 80" stroke="url(#el1)" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M60 80 L60 220" stroke="url(#el1)" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M60 150 L200 150" stroke="url(#el1)" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M60 220 L240 220" stroke="url(#el1)" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="240" cy="80" r="9" fill="#0a1f14" stroke="#7fffd4" stroke-width="2"/><circle cx="240" cy="80" r="3.5" fill="#7fffd4"/>
+    <circle cx="240" cy="80" r="18" fill="none" stroke="#7fffd4" stroke-width="0.8" opacity="0.3"/>
+    <circle cx="200" cy="150" r="9" fill="#0a1f14" stroke="#3de0b0" stroke-width="2"/><circle cx="200" cy="150" r="3.5" fill="#3de0b0"/>
+    <circle cx="200" cy="150" r="18" fill="none" stroke="#3de0b0" stroke-width="0.8" opacity="0.3"/>
+    <circle cx="240" cy="220" r="9" fill="#0a1f14" stroke="#7fffd4" stroke-width="2"/><circle cx="240" cy="220" r="3.5" fill="#7fffd4"/>
+    <circle cx="240" cy="220" r="18" fill="none" stroke="#7fffd4" stroke-width="0.8" opacity="0.3"/>
+    <text x="258" y="84" font-family="monospace" font-size="10" fill="#7fffd4" opacity="0.7">_top</text>
+    <text x="218" y="154" font-family="monospace" font-size="10" fill="#3de0b0" opacity="0.7">_mid</text>
+    <text x="258" y="224" font-family="monospace" font-size="10" fill="#7fffd4" opacity="0.7">_btm</text>
+  </svg>`,
+
+  shoplumen: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+    <defs>
+      <linearGradient id="sg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00ff88"/><stop offset="100%" stop-color="#00cc66"/></linearGradient>
+      <radialGradient id="sglow1" cx="60%" cy="40%" r="55%"><stop offset="0%" stop-color="#00ff8818"/><stop offset="100%" stop-color="#00000000"/></radialGradient>
+    </defs>
+    <rect width="400" height="300" fill="#010f07"/>
+    <rect width="400" height="300" fill="url(#sglow1)"/>
+    <rect x="30" y="20" width="340" height="260" rx="14" stroke="#003d1a" stroke-width="1.5" fill="none"/>
+    <path d="M30 60 L30 20 L70 20" stroke="#00ff88" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M330 20 L370 20 L370 60" stroke="#00ff88" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M30 240 L30 280 L70 280" stroke="#00ff88" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M330 280 L370 280 L370 240" stroke="#00ff88" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <line x1="30" y1="150" x2="55" y2="150" stroke="#00ff88" stroke-width="2" stroke-linecap="round"/>
+    <line x1="345" y1="150" x2="370" y2="150" stroke="#00ff88" stroke-width="2" stroke-linecap="round"/>
+    <line x1="200" y1="20" x2="200" y2="45" stroke="#00ff88" stroke-width="2" stroke-linecap="round"/>
+    <line x1="200" y1="255" x2="200" y2="280" stroke="#00ff88" stroke-width="2" stroke-linecap="round"/>
+    <line x1="30" y1="150" x2="370" y2="150" stroke="#00ff88" stroke-width="0.5" stroke-dasharray="4 6" opacity="0.2"/>
+    <path d="M270 65 C270 65 148 55 130 95 C112 135 220 145 232 185 C244 225 140 238 112 228" stroke="url(#sg1)" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <circle cx="270" cy="65" r="7" fill="#00ff88"/>
+    <circle cx="112" cy="228" r="7" fill="#00cc66"/>
+  </svg>`,
+
+  amesha: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+    <defs>
+      <radialGradient id="aglow1" cx="50%" cy="40%" r="55%"><stop offset="0%" stop-color="#00e5ff12"/><stop offset="100%" stop-color="#00000000"/></radialGradient>
+    </defs>
+    <rect width="400" height="300" fill="#020810"/>
+    <rect width="400" height="300" fill="url(#aglow1)"/>
+    <g opacity="0.1" stroke="#00e5ff" stroke-width="0.4">
+      <line x1="0" y1="60" x2="400" y2="60"/><line x1="0" y1="120" x2="400" y2="120"/><line x1="0" y1="180" x2="400" y2="180"/><line x1="0" y1="240" x2="400" y2="240"/>
+      <line x1="80" y1="0" x2="80" y2="300"/><line x1="160" y1="0" x2="160" y2="300"/><line x1="240" y1="0" x2="240" y2="300"/><line x1="320" y1="0" x2="320" y2="300"/>
+    </g>
+    <rect x="30" y="18" width="340" height="26" rx="4" fill="#001020" stroke="#00e5ff22" stroke-width="0.5"/>
+    <circle cx="48" cy="31" r="5.5" fill="#ff4444" opacity="0.8"/>
+    <circle cx="64" cy="31" r="5.5" fill="#ffaa00" opacity="0.8"/>
+    <circle cx="80" cy="31" r="5.5" fill="#00ff88" opacity="0.8"/>
+    <text x="96" y="36" font-family="monospace" font-size="10" fill="#00e5ff" opacity="0.5">amesha.portal v2.1</text>
+    <rect x="88" y="70" width="24" height="170" rx="2" fill="#00e5ff" opacity="0.92"/>
+    <rect x="288" y="70" width="24" height="170" rx="2" fill="#00e5ff" opacity="0.92"/>
+    <polygon points="200,42 88,74 112,74 200,52 288,74 312,74" fill="#00e5ff" opacity="0.92"/>
+    <rect x="88" y="138" width="224" height="22" rx="2" fill="#00e5ff" opacity="0.92"/>
+    <line x1="30" y1="264" x2="370" y2="264" stroke="#00e5ff" stroke-width="1" opacity="0.3"/>
+    <text x="34" y="280" font-family="monospace" font-size="9" fill="#00ff88" opacity="0.8">&#x25CF; ONLINE</text>
+    <text x="160" y="280" font-family="monospace" font-size="9" fill="#00e5ff" opacity="0.5">SYS:OK &#x00B7; SECURE</text>
+  </svg>`,
+
+  mango: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+    <defs>
+      <radialGradient id="mfr1" cx="45%" cy="38%" r="52%">
+        <stop offset="0%" stop-color="#ffe566"/><stop offset="35%" stop-color="#ffaa00"/><stop offset="75%" stop-color="#e05000"/><stop offset="100%" stop-color="#7a1c00"/>
+      </radialGradient>
+      <radialGradient id="mhalo1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ff880040"/><stop offset="100%" stop-color="#00000000"/></radialGradient>
+    </defs>
+    <rect width="400" height="300" fill="#0d0500"/>
+    <rect width="400" height="300" fill="url(#mhalo1)"/>
+    <ellipse cx="200" cy="230" rx="130" ry="22" fill="#331000" opacity="0.6"/>
+    <line x1="200" y1="115" x2="197" y2="40" stroke="#ffcc44" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
+    <line x1="200" y1="115" x2="232" y2="32" stroke="#ffaa00" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+    <line x1="262" y1="143" x2="328" y2="112" stroke="#ffaa00" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
+    <line x1="270" y1="168" x2="345" y2="172" stroke="#ffcc44" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+    <line x1="138" y1="143" x2="72" y2="112" stroke="#ffaa00" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
+    <line x1="130" y1="168" x2="55" y2="172" stroke="#ffcc44" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+    <line x1="200" y1="228" x2="197" y2="278" stroke="#ff8800" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+    <path d="M200 50 C208 50 272 82 272 152 C272 210 240 234 200 234 C160 234 128 210 128 152 C128 82 192 50 200 50Z" fill="url(#mfr1)"/>
+    <ellipse cx="176" cy="96" rx="22" ry="11" fill="white" opacity="0.18" transform="rotate(-30 176 96)"/>
+    <ellipse cx="170" cy="90" rx="9" ry="5" fill="white" opacity="0.26" transform="rotate(-30 170 90)"/>
+    <circle cx="336" cy="108" r="7" fill="#ffcc44" opacity="0.8"/>
+    <circle cx="350" cy="155" r="5" fill="#ffaa00" opacity="0.7"/>
+    <circle cx="62" cy="108" r="7" fill="#ffcc44" opacity="0.8"/>
+    <circle cx="48" cy="155" r="5" fill="#ffaa00" opacity="0.7"/>
+    <circle cx="202" cy="285" r="5" fill="#ffaa00" opacity="0.7"/>
+    <circle cx="235" cy="28" r="4.5" fill="#ffe566" opacity="0.7"/>
+  </svg>`,
+
+  ube: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+    <defs>
+      <radialGradient id="uf1" cx="48%" cy="38%" r="55%">
+        <stop offset="0%" stop-color="#d8a8ff"/><stop offset="40%" stop-color="#8b2fc9"/><stop offset="80%" stop-color="#4a0a8c"/><stop offset="100%" stop-color="#1a0036"/>
+      </radialGradient>
+      <radialGradient id="uglow1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#8800ff18"/><stop offset="100%" stop-color="#00000000"/></radialGradient>
+      <linearGradient id="upl1" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#2d0059"/><stop offset="100%" stop-color="#0f0020"/></linearGradient>
+    </defs>
+    <rect width="400" height="300" fill="#07000f"/>
+    <rect width="400" height="300" fill="url(#uglow1)"/>
+    <rect x="0" y="190" width="400" height="110" fill="#120028" opacity="0.7"/>
+    <ellipse cx="200" cy="232" rx="140" ry="28" fill="url(#upl1)"/>
+    <ellipse cx="200" cy="226" rx="126" ry="22" fill="#1a0036" opacity="0.8"/>
+    <ellipse cx="200" cy="218" rx="112" ry="17" fill="#07000f" opacity="0.6"/>
+    <ellipse cx="200" cy="172" rx="112" ry="70" fill="url(#uf1)"/>
+    <ellipse cx="178" cy="130" rx="30" ry="13" fill="white" opacity="0.1" transform="rotate(-25 178 130)"/>
+    <ellipse cx="172" cy="124" rx="13" ry="7" fill="white" opacity="0.13" transform="rotate(-25 172 124)"/>
+    <path d="M158 168 C170 152 228 152 236 168" stroke="#f0d0ff" stroke-width="2" fill="none" opacity="0.35" stroke-linecap="round"/>
+    <path d="M142 185 C162 168 238 170 248 188" stroke="#d4a8ff" stroke-width="1.5" fill="none" opacity="0.25" stroke-linecap="round"/>
+    <circle cx="180" cy="122" r="5" fill="#f3e8ff" opacity="0.85"/>
+    <circle cx="202" cy="116" r="4" fill="#e9d5ff" opacity="0.75"/>
+    <circle cx="222" cy="126" r="4.5" fill="#ddd6fe" opacity="0.7"/>
+    <circle cx="164" cy="130" r="3.5" fill="#f0e0ff" opacity="0.75"/>
+    <path d="M196 242 C193 252 198 262 196 272" stroke="#c084fc" stroke-width="2" fill="none" opacity="0.5" stroke-linecap="round"/>
+    <line x1="30" y1="46" x2="130" y2="46" stroke="#7c3aed" stroke-width="1" opacity="0.5"/>
+    <text x="34" y="38" font-family="monospace" font-size="9" fill="#c084fc" opacity="0.5">EDITORIAL &#x00B7; FOOD ART</text>
+  </svg>`
+};
+
+const svgModals = {
+  edulumen: `<svg viewBox="0 0 780 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+    <defs>
+      <radialGradient id="emg" cx="35%" cy="50%" r="60%"><stop offset="0%" stop-color="#00ff9930"/><stop offset="100%" stop-color="#00000000"/></radialGradient>
+      <linearGradient id="eml" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#7fffd4"/><stop offset="100%" stop-color="#00b377"/></linearGradient>
+    </defs>
+    <rect width="780" height="220" fill="#050f0a"/>
+    <rect width="780" height="220" fill="url(#emg)"/>
+    <g opacity="0.07" stroke="#7fffd4" stroke-width="0.5">
+      <line x1="0" y1="55" x2="780" y2="55"/><line x1="0" y1="110" x2="780" y2="110"/><line x1="0" y1="165" x2="780" y2="165"/>
+      <line x1="130" y1="0" x2="130" y2="220"/><line x1="260" y1="0" x2="260" y2="220"/><line x1="390" y1="0" x2="390" y2="220"/><line x1="520" y1="0" x2="520" y2="220"/><line x1="650" y1="0" x2="650" y2="220"/>
+    </g>
+    <path d="M60 40 L340 40" stroke="url(#eml)" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M60 40 L60 180" stroke="url(#eml)" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M60 110 L280 110" stroke="url(#eml)" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M60 180 L340 180" stroke="url(#eml)" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="340" cy="40" r="10" fill="#0a1f14" stroke="#7fffd4" stroke-width="2"/><circle cx="340" cy="40" r="4" fill="#7fffd4"/>
+    <circle cx="340" cy="40" r="20" fill="none" stroke="#7fffd4" stroke-width="0.8" opacity="0.3"/>
+    <circle cx="280" cy="110" r="10" fill="#0a1f14" stroke="#3de0b0" stroke-width="2"/><circle cx="280" cy="110" r="4" fill="#3de0b0"/>
+    <circle cx="280" cy="110" r="20" fill="none" stroke="#3de0b0" stroke-width="0.8" opacity="0.3"/>
+    <circle cx="340" cy="180" r="10" fill="#0a1f14" stroke="#7fffd4" stroke-width="2"/><circle cx="340" cy="180" r="4" fill="#7fffd4"/>
+    <circle cx="340" cy="180" r="20" fill="none" stroke="#7fffd4" stroke-width="0.8" opacity="0.3"/>
+    <text x="420" y="80" font-family="Fraunces, serif" font-style="italic" font-size="56" fill="rgba(127,255,212,0.08)">Edulumen</text>
+    <text x="362" y="44" font-family="monospace" font-size="10" fill="#7fffd4" opacity="0.6">_top · active</text>
+    <text x="302" y="114" font-family="monospace" font-size="10" fill="#3de0b0" opacity="0.6">_mid · focus</text>
+    <text x="362" y="184" font-family="monospace" font-size="10" fill="#7fffd4" opacity="0.6">_btm · complete</text>
+  </svg>`,
+
+  shoplumen: `<svg viewBox="0 0 780 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+    <defs>
+      <linearGradient id="sml" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00ff88"/><stop offset="100%" stop-color="#00cc66"/></linearGradient>
+      <radialGradient id="smglow" cx="55%" cy="45%" r="55%"><stop offset="0%" stop-color="#00ff8818"/><stop offset="100%" stop-color="#00000000"/></radialGradient>
+    </defs>
+    <rect width="780" height="220" fill="#010f07"/>
+    <rect width="780" height="220" fill="url(#smglow)"/>
+    <rect x="20" y="12" width="740" height="196" rx="12" stroke="#003d1a" stroke-width="1" fill="none"/>
+    <path d="M20 50 L20 12 L58 12" stroke="#00ff88" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M722 12 L760 12 L760 50" stroke="#00ff88" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M20 170 L20 208 L58 208" stroke="#00ff88" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M722 208 L760 208 L760 170" stroke="#00ff88" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M380 50 C380 50 240 40 220 80 C200 120 310 128 322 168 C334 208 220 218 196 210" stroke="url(#sml)" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <circle cx="380" cy="50" r="8" fill="#00ff88"/>
+    <circle cx="196" cy="210" r="8" fill="#00cc66"/>
+    <text x="430" y="80" font-family="Fraunces, serif" font-style="italic" font-size="56" fill="rgba(0,255,136,0.06)">ShopLumen</text>
+  </svg>`,
+
+  amesha: `<svg viewBox="0 0 780 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+    <defs><radialGradient id="amglow" cx="50%" cy="45%" r="55%"><stop offset="0%" stop-color="#00e5ff12"/><stop offset="100%" stop-color="#00000000"/></radialGradient></defs>
+    <rect width="780" height="220" fill="#020810"/>
+    <rect width="780" height="220" fill="url(#amglow)"/>
+    <g opacity="0.08" stroke="#00e5ff" stroke-width="0.4">
+      <line x1="0" y1="55" x2="780" y2="55"/><line x1="0" y1="110" x2="780" y2="110"/><line x1="0" y1="165" x2="780" y2="165"/>
+      <line x1="130" y1="0" x2="130" y2="220"/><line x1="260" y1="0" x2="260" y2="220"/><line x1="390" y1="0" x2="390" y2="220"/><line x1="520" y1="0" x2="520" y2="220"/><line x1="650" y1="0" x2="650" y2="220"/>
+    </g>
+    <rect x="20" y="14" width="480" height="28" rx="4" fill="#001020" stroke="#00e5ff22" stroke-width="0.5"/>
+    <circle cx="38" cy="28" r="5" fill="#ff4444" opacity="0.8"/><circle cx="54" cy="28" r="5" fill="#ffaa00" opacity="0.8"/><circle cx="70" cy="28" r="5" fill="#00ff88" opacity="0.8"/>
+    <text x="86" y="33" font-family="monospace" font-size="10" fill="#00e5ff" opacity="0.5">amesha.portal v2.1 &#x2014; staff operations hub</text>
+    <rect x="60" y="60" width="20" height="138" rx="2" fill="#00e5ff" opacity="0.92"/>
+    <rect x="200" y="60" width="20" height="138" rx="2" fill="#00e5ff" opacity="0.92"/>
+    <polygon points="130,36 60,64 80,64 130,46 180,64 200,64" fill="#00e5ff" opacity="0.92"/>
+    <rect x="60" y="112" width="160" height="18" rx="2" fill="#00e5ff" opacity="0.92"/>
+    <line x1="20" y1="200" x2="760" y2="200" stroke="#00e5ff" stroke-width="0.8" opacity="0.3"/>
+    <text x="24" y="215" font-family="monospace" font-size="9" fill="#00ff88" opacity="0.8">&#x25CF; ONLINE</text>
+    <text x="100" y="215" font-family="monospace" font-size="9" fill="#00e5ff" opacity="0.5">SYS:OK &#x00B7; AUTH:SECURE &#x00B7; DB:CONNECTED</text>
+    <text x="280" y="130" font-family="Fraunces, serif" font-style="italic" font-size="56" fill="rgba(0,229,255,0.06)">Amesha</text>
+  </svg>`,
+
+  mango: `<svg viewBox="0 0 780 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+    <defs>
+      <radialGradient id="mofr" cx="45%" cy="38%" r="52%">
+        <stop offset="0%" stop-color="#ffe566"/><stop offset="35%" stop-color="#ffaa00"/><stop offset="75%" stop-color="#e05000"/><stop offset="100%" stop-color="#7a1c00"/>
+      </radialGradient>
+      <radialGradient id="mohalo" cx="40%" cy="50%" r="55%"><stop offset="0%" stop-color="#ff880040"/><stop offset="100%" stop-color="#00000000"/></radialGradient>
+    </defs>
+    <rect width="780" height="220" fill="#0d0500"/>
+    <rect width="780" height="220" fill="url(#mohalo)"/>
+    <line x1="210" y1="85" x2="207" y2="22" stroke="#ffcc44" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+    <line x1="210" y1="85" x2="240" y2="14" stroke="#ffaa00" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+    <line x1="265" y1="108" x2="318" y2="84" stroke="#ffaa00" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+    <line x1="272" y1="130" x2="334" y2="134" stroke="#ffcc44" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <line x1="155" y1="108" x2="102" y2="84" stroke="#ffaa00" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+    <line x1="148" y1="130" x2="86" y2="134" stroke="#ffcc44" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M210 30 C216 30 272 58 272 118 C272 166 248 182 210 182 C172 182 148 166 148 118 C148 58 204 30 210 30Z" fill="url(#mofr)"/>
+    <ellipse cx="192" cy="72" rx="18" ry="9" fill="white" opacity="0.18" transform="rotate(-30 192 72)"/>
+    <circle cx="328" cy="82" r="6" fill="#ffcc44" opacity="0.8"/>
+    <circle cx="90" cy="82" r="6" fill="#ffcc44" opacity="0.8"/>
+    <text x="360" y="100" font-family="Fraunces, serif" font-style="italic" font-size="56" fill="rgba(255,179,71,0.1)">Mango Delight</text>
+  </svg>`,
+
+  ube: `<svg viewBox="0 0 780 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+    <defs>
+      <radialGradient id="uof" cx="48%" cy="38%" r="55%">
+        <stop offset="0%" stop-color="#d8a8ff"/><stop offset="40%" stop-color="#8b2fc9"/><stop offset="80%" stop-color="#4a0a8c"/><stop offset="100%" stop-color="#1a0036"/>
+      </radialGradient>
+      <radialGradient id="uoglow" cx="40%" cy="50%" r="55%"><stop offset="0%" stop-color="#8800ff18"/><stop offset="100%" stop-color="#00000000"/></radialGradient>
+      <linearGradient id="uopl" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#2d0059"/><stop offset="100%" stop-color="#0f0020"/></linearGradient>
+    </defs>
+    <rect width="780" height="220" fill="#07000f"/>
+    <rect width="780" height="220" fill="url(#uoglow)"/>
+    <rect x="0" y="150" width="780" height="70" fill="#120028" opacity="0.7"/>
+    <ellipse cx="210" cy="178" rx="130" ry="24" fill="url(#uopl)"/>
+    <ellipse cx="210" cy="172" rx="118" ry="18" fill="#1a0036" opacity="0.8"/>
+    <ellipse cx="210" cy="135" rx="108" ry="66" fill="url(#uof)"/>
+    <ellipse cx="192" cy="96" rx="26" ry="11" fill="white" opacity="0.1" transform="rotate(-25 192 96)"/>
+    <path d="M160 128 C172 114 244 114 250 128" stroke="#f0d0ff" stroke-width="2" fill="none" opacity="0.35" stroke-linecap="round"/>
+    <path d="M146 148 C165 133 255 135 262 150" stroke="#d4a8ff" stroke-width="1.5" fill="none" opacity="0.25" stroke-linecap="round"/>
+    <circle cx="184" cy="86" r="4.5" fill="#f3e8ff" opacity="0.85"/>
+    <circle cx="204" cy="80" r="4" fill="#e9d5ff" opacity="0.75"/>
+    <circle cx="226" cy="90" r="4" fill="#ddd6fe" opacity="0.7"/>
+    <text x="360" y="110" font-family="Fraunces, serif" font-style="italic" font-size="56" fill="rgba(212,168,255,0.1)">Ube Delight</text>
+    <line x1="30" y1="38" x2="130" y2="38" stroke="#7c3aed" stroke-width="1" opacity="0.5"/>
+    <text x="34" y="30" font-family="monospace" font-size="9" fill="#c084fc" opacity="0.5">EDITORIAL &#x00B7; FOOD ART &#x00B7; COMMERCIAL</text>
+  </svg>`
+};
+
+/* ======== CONFIG ======== */
+const RESUME_CONFIG = { path: "/assets/resume.pdf", label: "PDF", updated: "2026" };
+const PROFILE_CONFIG = { path: "Profile.png", alt: "Shajana Mae Taoy" };
+
+/* ======== DATA ======== */
+const tools = [
+  {name:"Figma", code:"Fi", level:90, desc:"UI design, prototyping, asset generation, and modern layout frameworks."},
+  {name:"Canva", code:"Cv", level:95, desc:"Frictionless design execution for digital campaigns, social graphics, and presentations."},
+  {name:"GitHub & Copilot", code:"Gh", level:85, desc:"Version control management and AI-assisted engineering cycles."},
+  {name:"Google Workspace", code:"Gw", level:94, desc:"Comprehensive office productivity, structured spreadsheets, and data configuration frameworks."},
+  {name:"Pipedrive CRM", code:"Pd", level:82, desc:"Customer pipeline mapping, sales funnel logic, and structural lead management."},
+  {name:"Python / Django", code:"Py", level:80, desc:"Dynamic server architectures, endpoint logic, and programmatic template layers."},
+  {name:"MySQL / Wampserver", code:"Db", level:78, desc:"Relational database design, query structures, and safe staging builds."}
+];
+const core = ["User Interface Design","Brand Layouts","AI Asset Generation","Workflow Automation","CRM Optimization","Full-Stack Web Architectures","Data Entry Systems"];
+const remoteSkills = ["Asynchronous Video (Loom)","Transparent Documentation","Distributed Pipeline Management","Stakeholder Communications","Proactive Problem Resolution","Autonomous Project Ownership"];
+
+const projects = [
+  {
+    title:"Edulumen — Learning Platform UI", category:"UI/UX", svgKey:"edulumen",
+    summary:"Interactive interface system and Figma component library built for a modern educational app.",
+    overview:"Edulumen demanded a structured mobile UI paradigm focusing heavily on distraction-free learning pathways and component scannability.",
+    problem:"Initial platform sketches felt scattered — navigation targets were imprecise and visual hierarchy conflicted with deep reading sessions.",
+    process:"Designed intuitive layout patterns inside Figma, creating a high-fidelity design system mapping user journeys perfectly across mobile screens.",
+    outcome:"A clean, production-ready 35+ component UI frame, praised during platform previews for its balance of white space and legible asset blocks.",
+    typography:"Clean grotesque sans-serif handling app operations paired with highly-legible system body type scales.",
+    colorTheory:"Soft, focus-oriented deep hues combined with calming accent green tones to reduce eye strain over elongated user sessions.",
+    deliverables:["UI/UX System","Mobile App Prototypes","Figma Component Library"]
+  },
+  {
+    title:"ShopLumen — E-Commerce Interface", category:"UI/UX", svgKey:"shoplumen",
+    summary:"Mobile-first responsive storefront interface engineered around frictionless transactional conversion.",
+    overview:"ShopLumen needed an elegant interface architecture optimized for product discovery and painless cross-category checkout loops.",
+    problem:"Standard e-commerce frameworks often overwhelm buyers at the checkout boundary, leading to elevated cart abandonment.",
+    process:"Architected a structured UI kit from the ground up, keeping high-fidelity product cards consistent alongside sticky navigation layers.",
+    outcome:"Delivered a comprehensive design system file complete with responsive grids that product engineers can leverage smoothly.",
+    typography:"A geometric display font for high-impact commercial branding elements matched with functional, accessible sans-serif interface weights.",
+    colorTheory:"Deep luxurious branding surfaces set against sharp high-contrast transactional interactive states.",
+    deliverables:["Storefront Design System","Interactive Prototypes","UI Kit Documentation"]
+  },
+  {
+    title:"Mango Delight — Advertising System", category:"Campaign", svgKey:"mango",
+    summary:"High-impact commercial prompt engineering and composition system for targeted product marketing assets.",
+    overview:"Crafted a vivid visual advertising layout using advanced image generative prompt structures for a summer refreshment showcase.",
+    problem:"Sourcing high-fidelity commercial fruit asset compositions with distinct lighting angles manually proved incredibly cost-ineffective.",
+    process:"Iterated multiple targeted rendering prompts focusing on macro splash detail, texture clarity, and uniform creative direction.",
+    outcome:"Produced a complete ready-to-publish graphic suite running uniformly across social feeds and web banners.",
+    typography:"Expressive, fluid display title faces capturing summer movement alongside clean, foundational layout type.",
+    colorTheory:"Saturated golden-yellow bursts offset by grounded, cool structural balancing hues.",
+    deliverables:["Creative Direction","AI Prompt Engineering","Social Media Assets System"]
+  },
+  {
+    title:"Ube Delight — Product Marketing", category:"Campaign", svgKey:"ube",
+    summary:"Vibrant dessert product commercial ad concepting built around distinct color-blocking guidelines.",
+    overview:"Engineered a comprehensive ad concept for a premium ube-centric dessert product utilizing refined digital manipulation techniques.",
+    problem:"Capturing the unique, velvety texture and accurate color representation of local ingredients within traditional photography frames can be fragile.",
+    process:"Authored precision prompts specifying localized product behaviors, macro depth of field, and crisp commercial packaging lighting.",
+    outcome:"Delivered clean creative marketing assets achieving immense spatial consistency across various banner sizes.",
+    typography:"Elegant, flowing editorial serifs communicating product premium feel alongside minimal modern metadata tags.",
+    colorTheory:"Rich, striking deep purples balanced perfectly by clean neutral backgrounds.",
+    deliverables:["Art Direction","Commercial Layouts","Digital Image Generation"]
+  },
+  {
+    title:"Amesha Restaurant — Staff Portal", category:"Development", svgKey:"amesha",
+    summary:"Full-stack web layout, database backend structure, and secure SMTP mail routing integrations.",
+    overview:"Constructed an internal web portal infrastructure managing daily staff operations and authentication records smoothly.",
+    problem:"Legacy coordination occurred entirely over loose text channels, compromising scheduling clarity and system security.",
+    process:"Developed system blueprints utilizing a robust relational database backend via Wampserver and verified communication loops via SMTP.",
+    outcome:"Shipped a robust local network portal architecture ready to handle secure personnel tracking safely.",
+    typography:"Monospace tracking configurations for time-stamp entries alongside highly readable structural body weights.",
+    colorTheory:"Functional, system-oriented dark status layouts employing minimal accent tones for immediate operational alerts.",
+    deliverables:["Database Architecture","SMTP Configuration","Full-Stack Portal System Layout"]
+  }
+];
+
+/* ======== RENDER: TOOLS ======== */
+const toolGrid = document.getElementById('toolGrid');
+tools.forEach((t,i)=>{
+  const el = document.createElement('div');
+  el.className = 'tool-panel reveal';
+  el.style.setProperty('--level', t.level + '%');
+  el.style.transitionDelay = (i*0.05)+'s';
+  el.innerHTML = `<div class="tool-panel-top"><span class="tool-name">${t.name}</span><span class="tool-glyph">${t.code}</span></div><p class="tool-desc">${t.desc}</p><div class="tool-bar-track"><div class="tool-bar-fill"></div></div>`;
+  toolGrid.appendChild(el);
+});
+
+const coreGrid = document.getElementById('coreGrid');
+core.forEach(c=>{ const el=document.createElement('div'); el.className='pill'; el.textContent=c; coreGrid.appendChild(el); });
+const remoteGrid = document.getElementById('remoteGrid');
+remoteSkills.forEach(c=>{ const el=document.createElement('div'); el.className='pill'; el.textContent=c; remoteGrid.appendChild(el); });
+
+/* ======== FILTER + FOLIO ======== */
+const categories = ["All Projects", ...Array.from(new Set(projects.map(p=>p.category)))];
+let activeCategory = "All Projects";
+const filterRow = document.getElementById('filterRow');
+
+function renderFilters(){
+  filterRow.innerHTML = '';
+  categories.forEach(cat=>{
+    const btn = document.createElement('button');
+    btn.className = 'filter-btn' + (cat === activeCategory ? ' active' : '');
+    btn.textContent = cat;
+    btn.addEventListener('click', ()=>{ activeCategory = cat; renderFilters(); renderFolio(true); });
+    filterRow.appendChild(btn);
+  });
+}
+
+const folioGrid = document.getElementById('folioGrid');
+
+function renderFolio(animateStagger){
+  folioGrid.innerHTML = '';
+  const visible = projects.filter(p => activeCategory === "All Projects" || p.category === activeCategory);
+  visible.forEach((p,i)=>{
+    const idx = projects.indexOf(p);
+    const el = document.createElement('div');
+    el.className = 'folio-card';
+    el.dataset.idx = idx;
+    el.innerHTML = `
+      <div class="folio-media">
+        <span class="folio-tag">${p.category}</span>
+        ${svgThumbs[p.svgKey]}
+      </div>
+      <div class="folio-body">
+        <h3>${p.title}</h3>
+        <p>${p.summary}</p>
+        <div class="folio-meta">${p.deliverables.slice(0,3).map(m=>`<span>${m}</span>`).join('')}</div>
+      </div>`;
+    el.addEventListener('click', ()=>openModal(idx));
+    folioGrid.appendChild(el);
+    const delay = animateStagger ? i * 90 : i * 60;
+    setTimeout(()=>{ el.classList.add('shown'); }, 50 + delay);
+  });
+}
+
+renderFilters();
+renderFolio(false);
+
+/* ======== MODAL ======== */
+const modalOverlay = document.getElementById('modalOverlay');
+const modalContent = document.getElementById('modalContent');
+const modalHero = document.getElementById('modalHero');
+let currentModalIdx = null;
+
+function renderModal(idx){
+  const p = projects[idx];
+  currentModalIdx = idx;
+  const closeBtn = `<button class="modal-close" id="modalClose" aria-label="Close">&#x2715;</button>`;
+  modalHero.innerHTML = (svgModals[p.svgKey] || svgThumbs[p.svgKey]) + closeBtn;
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  modalContent.innerHTML = `
+    <span class="modal-sub">${p.category}</span>
+    <h3>${p.title}</h3>
+    <div class="modal-block"><h4>Overview</h4><p>${p.overview}</p></div>
+    <div class="modal-block"><h4>Problem</h4><p>${p.problem}</p></div>
+    <div class="modal-block"><h4>Design Process</h4><p>${p.process}</p></div>
+    <div class="modal-block"><h4>Final Outcome</h4><p>${p.outcome}</p></div>
+    <div class="modal-block"><h4>Typography</h4><p>${p.typography}</p></div>
+    <div class="modal-block"><h4>Color Theory</h4><p>${p.colorTheory}</p></div>
+    <div class="modal-block"><h4>Deliverables</h4><div class="modal-deliverables">${p.deliverables.map(d=>`<span>${d}</span>`).join('')}</div></div>`;
+}
+
+function openModal(idx){ renderModal(idx); modalOverlay.classList.add('open'); document.body.style.overflow='hidden'; }
+function closeModal(){ modalOverlay.classList.remove('open'); document.body.style.overflow=''; currentModalIdx=null; }
+function modalStep(dir){ if(currentModalIdx===null) return; renderModal((currentModalIdx+dir+projects.length)%projects.length); }
+
+document.getElementById('modalPrev').addEventListener('click', ()=>modalStep(-1));
+document.getElementById('modalNext').addEventListener('click', ()=>modalStep(1));
+modalOverlay.addEventListener('click', (e)=>{ if(e.target===modalOverlay) closeModal(); });
+document.addEventListener('keydown', (e)=>{
+  if(!modalOverlay.classList.contains('open')) return;
+  if(e.key==='Escape') closeModal();
+  if(e.key==='ArrowRight') modalStep(1);
+  if(e.key==='ArrowLeft') modalStep(-1);
+});
+
+/* ======== HERO CTA ======== */
+document.getElementById('viewWorkBtn').addEventListener('click', ()=>{
+  activeCategory = "All Projects"; renderFilters();
+  document.getElementById('work').scrollIntoView({behavior:'smooth',block:'start'});
+  const title = document.getElementById('portfolioTitle');
+  title.classList.remove('in-view'); void title.offsetWidth;
+  setTimeout(()=>{ title.classList.add('in-view'); }, 250);
+  setTimeout(()=>{ renderFolio(true); }, 500);
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.toggle('active', l.dataset.sec==='work'));
+});
+
+/* ======== RESUME ======== */
+const toast = document.getElementById('toast');
+const toastMsg = document.getElementById('toastMsg');
+function showToast(msg){ toastMsg.textContent=msg; toast.classList.add('show'); setTimeout(()=>{ toast.classList.remove('show'); },3200); }
+document.getElementById('resumeBtn').addEventListener('click', (e)=>{
+  e.preventDefault();
+  fetch(RESUME_CONFIG.path,{method:'HEAD'})
+    .then(res=>{ if(res.ok){ const a=document.createElement('a'); a.href=RESUME_CONFIG.path; a.download=''; a.target='_blank'; document.body.appendChild(a); a.click(); a.remove(); } else showToast('Resume coming soon.'); })
+    .catch(()=>showToast('Resume coming soon.'));
+});
+
+/* ======== PROFILE IMAGE ======== */
+(function(){ 
+  const tmp=new Image(); 
+  tmp.onload=()=>{ 
+    const i=document.getElementById('profileImg'); 
+    i.src=PROFILE_CONFIG.path; 
+    i.alt=PROFILE_CONFIG.alt; 
+    i.style.display=''; 
+    i.style.opacity='1';
+    document.getElementById('phIcon').style.display='none'; 
+    document.getElementById('phLabel').style.display='none'; 
+  }; 
+  tmp.src=PROFILE_CONFIG.path; 
+})();
+
+/* ======== NAVBAR ======== */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll',()=>{ navbar.classList.toggle('scrolled',window.scrollY>40); },{passive:true});
+const navLinks = document.querySelectorAll('.nav-link');
+const sections = ['work','skills','remote','contact'].map(id=>document.getElementById(id)).filter(Boolean);
+new IntersectionObserver((entries)=>{ entries.forEach(entry=>{ if(entry.isIntersecting) navLinks.forEach(l=>l.classList.toggle('active',l.dataset.sec===entry.target.id)); }); },{rootMargin:'-40% 0px -50% 0px'}).observe && sections.forEach(s=>new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting) navLinks.forEach(l=>l.classList.toggle('active',l.dataset.sec===e.target.id)); }); },{rootMargin:'-40% 0px -50% 0px'}).observe(s));
+
+/* ======== THEME TOGGLE ======== */
+let dimmed=false;
+document.getElementById('themeToggle').addEventListener('click',function(){ dimmed=!dimmed; document.documentElement.style.setProperty('--highlight',dimmed?'#6B9071':'#8EB69B'); this.style.transform=dimmed?'rotate(180deg)':'rotate(0deg)'; });
+
+/* ======== SCROLL REVEAL ======== */
+const revealObserver = new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in-view'); }); },{threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+
+/* ======== HERO ENTRANCE ======== */
+window.addEventListener('load',()=>{
+  document.querySelectorAll('.reveal-inner').forEach((el,i)=>{ setTimeout(()=>{ el.style.transition='transform 1s cubic-bezier(.22,.61,.36,1), opacity 1s ease'; el.style.transform='translateY(0)'; el.style.opacity='1'; },150+i*150); });
+  [['heroBadge',100],['heroSub',500],['heroActions',680],['scrollArrow',820],['heroStats',900]].forEach(([id,delay])=>{ setTimeout(()=>{ document.getElementById(id).classList.add('fade-up'); },delay); });
+});
+
+/* ======== COUNTERS ======== */
+let countersStarted=false;
+function animateCounters(){ if(countersStarted) return; countersStarted=true; document.querySelectorAll('.counter').forEach(c=>{ const target=parseInt(c.dataset.target,10); const duration=1600; const start=performance.now(); function tick(now){ const progress=Math.min((now-start)/duration,1); const eased=1-Math.pow(1-progress,3); c.textContent=Math.round(eased*target); if(progress<1) requestAnimationFrame(tick); } requestAnimationFrame(tick); }); }
+new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting) animateCounters(); }); },{threshold:0.4}).observe(document.getElementById('heroStats'));
+new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in-view'); }); },{threshold:0.3}).observe && document.querySelectorAll('.tool-panel').forEach(p=>new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in-view'); }); },{threshold:0.3}).observe(p));
+
+/* ======== SPOTLIGHT ======== */
+const spotlight=document.getElementById('spotlight');
+let targetX=window.innerWidth/2,targetY=window.innerHeight/2,curX=targetX,curY=targetY;
+window.addEventListener('mousemove',(e)=>{ targetX=e.clientX; targetY=e.clientY+window.scrollY; },{passive:true});
+(function loop(){ curX+=(targetX-curX)*0.06; curY+=(targetY-curY)*0.06; spotlight.style.left=curX+'px'; spotlight.style.top=curY+'px'; requestAnimationFrame(loop); })();
+
+/* ======== PARTICLES ======== */
+const pc=document.getElementById('particles');
+for(let i=0;i<(window.innerWidth<700?7:14);i++){ const p=document.createElement('div'); p.className='particle'; const s=2+Math.random()*2; p.style.left=(Math.random()*100)+'vw'; p.style.bottom='-5vh'; p.style.width=s+'px'; p.style.height=s+'px'; p.style.animationDelay=(Math.random()*26)+'s'; p.style.animationDuration=(24+Math.random()*16)+'s'; pc.appendChild(p); }
+
+/* ======== MAGNETIC ======== */
+document.querySelectorAll('.magnetic').forEach(btn=>{ btn.addEventListener('mousemove',(e)=>{ const r=btn.getBoundingClientRect(); btn.style.transform=`translate(${(e.clientX-r.left-r.width/2)*0.18}px,${(e.clientY-r.top-r.height/2)*0.32}px)`; }); btn.addEventListener('mouseleave',()=>{ btn.style.transform=''; }); });
+</script>
+</body>
+</html>

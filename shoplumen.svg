@@ -1,0 +1,37 @@
+<svg width="400" height="400" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00ff88"/>
+      <stop offset="100%" stop-color="#00cc66"/>
+    </linearGradient>
+    <radialGradient id="sglow" cx="60%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#00ff8818"/>
+      <stop offset="100%" stop-color="#00000000"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" rx="40" fill="#010f07"/>
+  <rect width="400" height="400" rx="40" fill="url(#sglow)"/>
+  <!-- Outer frame -->
+  <rect x="40" y="40" width="320" height="320" rx="20" stroke="#003d1a" stroke-width="1.5" fill="none"/>
+  <rect x="26" y="26" width="348" height="348" rx="28" stroke="#001a0d" stroke-width="1" fill="none" opacity="0.5"/>
+  <!-- Corner brackets -->
+  <path d="M40 88 L40 40 L88 40" stroke="#00ff88" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M312 40 L360 40 L360 88" stroke="#00ff88" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M40 312 L40 360 L88 360" stroke="#00ff88" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M312 360 L360 360 L360 312" stroke="#00ff88" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <!-- Mid tick marks -->
+  <line x1="40" y1="200" x2="60" y2="200" stroke="#00ff88" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="340" y1="200" x2="360" y2="200" stroke="#00ff88" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="200" y1="40" x2="200" y2="60" stroke="#00ff88" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="200" y1="340" x2="200" y2="360" stroke="#00ff88" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Micro grid -->
+  <line x1="40" y1="200" x2="360" y2="200" stroke="#00ff88" stroke-width="0.5" stroke-dasharray="4 6" opacity="0.2"/>
+  <line x1="200" y1="40" x2="200" y2="360" stroke="#00ff88" stroke-width="0.5" stroke-dasharray="4 6" opacity="0.2"/>
+  <!-- S letterform -->
+  <path d="M260 110 C260 110 148 95 132 140 C116 185 220 195 232 240 C244 285 142 300 118 290"
+    stroke="url(#sg)" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="260" cy="110" r="8" fill="#00ff88"/>
+  <circle cx="118" cy="290" r="8" fill="#00cc66"/>
+  <!-- Border -->
+  <rect width="400" height="400" rx="40" fill="none" stroke="#003d1a" stroke-width="1.5"/>
+</svg>
